@@ -35,9 +35,9 @@ modules:
         - --share=network
     build-commands:
       # Install dependencies (using npx to run pnpm without global install)
-      - npx pnpm install --frozen-lockfile
+      - npx pnpm@10 install --frozen-lockfile
       # Build with Tauri CLI (handles frontend + Rust build together)
-      - npx pnpm tauri build --ci
+      - npx pnpm@10 tauri build --ci
       # Install binary
       - install -Dm755 src-tauri/target/release/potasko-gui ${FLATPAK_DEST}/bin/potasko-gui
       # Install icons
